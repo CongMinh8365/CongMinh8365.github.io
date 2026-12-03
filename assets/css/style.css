@@ -810,6 +810,11 @@ textarea:focus {
   border-radius: 8px;
 }
 
+.markdown-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .markdown-body hr {
   height: 1px;
   border: 0;

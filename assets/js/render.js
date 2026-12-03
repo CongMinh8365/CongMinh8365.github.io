@@ -1,6 +1,10 @@
 (function () {
   const slugCounts = new Map();
 
+  if (window.marked && window.katex && window.markedKatex) {
+    window.marked.use(window.markedKatex({ throwOnError: false }));
+  }
+
   function slugify(value) {
     return String(value)
       .toLowerCase()

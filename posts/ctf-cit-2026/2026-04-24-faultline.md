@@ -93,34 +93,57 @@ Hàm này tiếp tục gọi 5 hàm con `stressTrace`, `shearTrace`, `grainTrace
 
 ![image](images/faultline/d2ade7ad-5b45-44c1-87d8-7b9e10df0ef4.png)
 
-Ta thu được hệ phương trình: $(2 \times P_i + 3 \times P_{i+1}) \pmod{16} == OBS\_STRESS_i$   
+Ta thu được hệ phương trình:
+
+$$
+2P_i + 3P_{i+1} \equiv \mathrm{OBS\_STRESS}_i \pmod{16}
+$$
+
 Trích xuất dữ liệu mảng `OBS_STRESS` ta có: OBS_STRESS = [2, 5, 11, 10, 5, 1, 13, 4, 3, 3, 14]
 
 Tiếp theo là `shearTrace`:
 
 ![image](images/faultline/9f0e2d96-6b8f-4be3-9afb-cb5c93f6d9b4.png)
 
-Ta thu được hệ phương trình: $P_i \oplus P_{i+2} == OBS\_SHEAR_i$   
+Ta thu được hệ phương trình:
+
+$$
+P_i \oplus P_{i+2} = \mathrm{OBS\_SHEAR}_i
+$$
+
 Trích xuất dữ liệu mảng `OBS_SHEAR` ta có: OBS_SHEAR = [5, 5, 15, 8, 5, 6, 7, 4, 5, 5]
 
 Tiếp theo là `grainTrace`:
 
 ![image](images/faultline/2b2e8112-679c-4538-abda-82f88abf0634.png)
 
-Ta thu được hệ phương trình: $(P_i + P_{i+3} - P_{i+1}) \pmod{16} == OBS\_GRAIN_i$   
+Ta thu được hệ phương trình:
+
+$$
+P_i + P_{i+3} - P_{i+1} \equiv \mathrm{OBS\_GRAIN}_i \pmod{16}
+$$
+
 Trích xuất dữ liệu mảng `OBS_GRAIN` ta có: OBS_GRAIN = [3, 11, 3, 4, 14, 4, 5, 6, 1]
 
 Tiếp theo là `loadMetric`:
 
 ![image](images/faultline/7e774409-5558-496e-a0ee-50e958c5715f.png)
 
-Ta thu được phương trình: $\sum_{i=0}^{11} P_i == 93$
+Ta thu được phương trình:
+
+$$
+\sum_{i=0}^{11} P_i = 93
+$$
 
 Cuối cùng là `sealMetric`:
 
 ![image](images/faultline/ffb71be9-f6d3-4976-82fb-f3117cd58e17.png)
 
-Ta thu được phương trình: $\sum_{i=0}^{11} ((i + 5) \times P_i) \pmod{16} == 9$
+Ta thu được phương trình:
+
+$$
+\sum_{i=0}^{11} (i + 5) P_i \equiv 9 \pmod{16}
+$$
 
 ## Z3 Solver
 Cách đơn giản nhất để giải hệ trên là đáp hết đống phương trình và điều kiện này lên Z3. Ta viết scripts Python như sau:
